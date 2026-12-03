@@ -27,6 +27,9 @@ proyecto-tareas-entrega2/
 │   ├── __init__.py
 │   ├── app.py
 │   └── database.py
+├── db/
+│   ├── Dockerfile
+│   └── init.sql
 ├── tests/
 │   └── test_app.py
 ├── jenkins/
@@ -38,15 +41,11 @@ proyecto-tareas-entrega2/
 ├── docker-compose.yml
 ├── docker-compose.jenkins.yml
 ├── Jenkinsfile
-├── docs/
-│   ├── arquitectura-entrega2.svg
-│   ├── estructura-jenkins.svg
-│   └── estructura-repositorio.svg
 ├── requirements.txt
 └── README.md
 ```
 
-PostgreSQL utiliza directamente la imagen oficial `postgres:16.6-alpine`, por lo que no necesita una carpeta propia dentro del repositorio. Jenkins se construye a partir de `jenkins/Dockerfile` y utiliza un volumen para conservar su configuración.
+PostgreSQL utiliza `postgres:16.6-alpine` como imagen base, pero el proyecto construye una imagen propia mediante `db/Dockerfile`. El archivo `db/init.sql` contiene el esquema inicial de la base de datos. Jenkins se construye a partir de `jenkins/Dockerfile` y utiliza un volumen para conservar su configuración.
 
 ## Requisitos
 
@@ -65,11 +64,13 @@ cp .env.example .env
 
 Edite `.env` y defina una contraseña local. Este archivo no se sube al repositorio porque está incluido en `.gitignore`.
 
-Construir las imágenes:
+Construir las dos imágenes:
 
 ```bash
 docker compose build
 ```
+
+En una ejecución local, las imágenes se etiquetan como `proyecto-tareas-app:local` y `proyecto-tareas-db:local`. En Jenkins, la variable `BUILD_NUMBER` permite etiquetarlas con el número de la ejecución, por ejemplo `proyecto-tareas-app:5` y `proyecto-tareas-db:5`.
 
 Levantar los servicios y esperar a que estén saludables:
 
@@ -201,7 +202,7 @@ El disparador revisa periódicamente el repositorio y ejecuta el pipeline cuando
 El archivo `Jenkinsfile` contiene las siguientes etapas:
 
 1. **Checkout:** descarga el código desde GitHub.
-2. **Build:** construye la imagen de la aplicación y prepara la imagen oficial de PostgreSQL mediante `docker compose build`.
+2. **Build:** construye las imágenes de la aplicación y PostgreSQL mediante `docker compose build`. PostgreSQL se construye con `db/Dockerfile`, basado en `postgres:16.6-alpine`.
 3. **Test:** levanta los servicios, espera sus estados saludables y ejecuta una prueba automática POST/GET.
 
 La prueba de integración se ejecuta dentro del contenedor `app`. Crea una tarea mediante la API y luego la consulta para verificar que la información fue guardada y recuperada desde PostgreSQL. Si la comunicación falla, el build falla.
