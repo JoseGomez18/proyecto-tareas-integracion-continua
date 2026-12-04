@@ -69,7 +69,7 @@ El historial de cambios propuesto está en `CHANGELOG.md`. Las versiones candida
 - `v0.2.0`, Entrega 2, commit `5efc3c0`.
 - `v0.3.0`, Entrega 3, commit `ebc2a25`.
 
-Crear y publicar las etiquetas Git correspondientes después de que el equipo confirme estos hitos.
+Las etiquetas Git `v0.1.0`, `v0.2.0` y `v0.3.0` ya se crearon sobre esos commits y se publicaron en GitHub. Confirmar con el equipo que los hitos corresponden a sus entregas.
 
 ## 6. Problemas y soluciones
 

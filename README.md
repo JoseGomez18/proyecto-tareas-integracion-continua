@@ -255,7 +255,7 @@ Para activar CircleCI, una persona con permisos administrativos sobre el reposit
 
 ## Historial de cambios
 
-El archivo [`CHANGELOG.md`](CHANGELOG.md) resume las versiones por entrega y relaciona cada hito con su commit de referencia. Las etiquetas semánticas se deben crear sobre esos commits antes de publicar la versión final.
+El archivo [`CHANGELOG.md`](CHANGELOG.md) resume las versiones por entrega y relaciona cada hito con su commit de referencia. Las etiquetas `v0.1.0`, `v0.2.0` y `v0.3.0` ya están publicadas en GitHub sobre los commits de referencia; el equipo debe confirmar que las versiones representen sus hitos acordados.
 
 ## Seguridad y buenas prácticas
 
