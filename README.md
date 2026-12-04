@@ -6,7 +6,7 @@ Aplicación web para gestionar tareas mediante una API desarrollada con Python y
 
 Repositorio oficial de esta entrega:
 
-<https://github.com/catalinaseverino/proyecto-tareas>
+<https://github.com/JoseGomez18/proyecto-tareas-integracion-continua>
 
 ## Arquitectura
 
@@ -194,7 +194,7 @@ docker compose -f docker-compose.jenkins.yml down
 
 El job de Jenkins se configura como `Pipeline` y utiliza el pipeline definido en el archivo `Jenkinsfile` del repositorio:
 
-- Repositorio: `https://github.com/catalinaseverino/proyecto-tareas.git`.
+- Repositorio: `https://github.com/JoseGomez18/proyecto-tareas-integracion-continua.git`.
 - Rama: `*/main`.
 - Script Path: `Jenkinsfile`.
 - Credencial de GitHub: guardada en Jenkins, no escrita en el código.

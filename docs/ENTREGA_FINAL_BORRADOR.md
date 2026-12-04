@@ -10,13 +10,13 @@
 
 ## 1. Repositorio y servicios
 
-- Repositorio: https://github.com/catalinaseverino/proyecto-tareas
+- Repositorio: https://github.com/JoseGomez18/proyecto-tareas-integracion-continua
 - Jenkins: `http://localhost:8080` durante la demostración local.
-- GitHub Actions: https://github.com/catalinaseverino/proyecto-tareas/actions
+- GitHub Actions: https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/actions
 - CircleCI: `[PENDIENTE: enlace del proyecto y del historial de ejecuciones]`
 - Video: `[PENDIENTE: enlace accesible para el docente]`
 
-Confirmar que el enlace canónico del repositorio sea el mismo en todo el informe. La Entrega 1 contiene un enlace con el usuario `cseverinog`; los trabajos siguientes usan `catalinaseverino`.
+Este repositorio pertenece a Jose Gomez y conserva el historial completo de las entregas y del trabajo de integración continua. Los resultados históricos obtenidos en el repositorio original se identifican como tales más adelante.
 
 ## 2. Propósito y arquitectura
 
