@@ -47,19 +47,19 @@ Jenkins usa `Poll SCM` con `H/2 * * * *` y ejecuta `Jenkinsfile`. GitHub Actions
 
 | Herramienta | Configuración | Ejecución medida | Tiempo | Costo o plan |
 |---|---|---|---:|---|
-| Jenkins | Pipeline local, `Jenkinsfile`, `Poll SCM` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE: recursos locales usados]` |
-| GitHub Actions | `.github/workflows/ci.yml`, push y pull request | `[PENDIENTE: enlace a run comparable]` | `[PENDIENTE]` | `[PENDIENTE: plan aplicado]` |
+| Jenkins | Pipeline local, `Jenkinsfile`, `Poll SCM` | Captura de Jenkins incluida en Entrega 3 | Promedio aproximado de 16 s según Stage View | `[PENDIENTE: recursos locales usados]` |
+| GitHub Actions | `.github/workflows/ci.yml`, push y pull request | [Ejecución exitosa de la configuración](https://github.com/catalinaseverino/proyecto-tareas/actions/runs/47381575746) | 36 s según el resumen de la ejecución | `[PENDIENTE: plan aplicado]` |
 | CircleCI | `.circleci/config.yml`, trigger conectado a GitHub | `[PENDIENTE: enlace a run comparable]` | `[PENDIENTE]` | `[PENDIENTE: plan aplicado]` |
 
 **Recomendación del equipo:** `[PENDIENTE: decidir después de medir los tres servicios]`.
 
 ## 4. Build fallido y corrección
 
-La Entrega 2 documenta una ejecución fallida de Jenkins por una indentación incorrecta en el código Python de la prueba. La corrección produjo un build exitoso posterior. Para el criterio del primer servicio de CI en la nube, agregar también los enlaces y capturas de una ejecución fallida y su corrección en GitHub Actions.
+La Entrega 2 documenta una ejecución fallida de Jenkins por una indentación incorrecta en el código Python de la prueba. La corrección produjo un build exitoso posterior. En GitHub Actions se hizo una prueba controlada en una rama separada: se cambió deliberadamente la expectativa de una prueba para comprobar que el pipeline detectara el error, y luego se restauró el valor correcto. Presentarla como demostración controlada, no como un error espontáneo del equipo.
 
-- Run fallido de GitHub Actions: `[PENDIENTE]`
-- Cambio correctivo: `[PENDIENTE]`
-- Run exitoso posterior: `[PENDIENTE]`
+- Run fallido de GitHub Actions: [build fallido por la expectativa incorrecta](https://github.com/catalinaseverino/proyecto-tareas/actions/runs/47381740617).
+- Cambio correctivo: commit `f62a07c`, que restableció la expectativa válida de la API.
+- Run exitoso posterior: [prueba corregida](https://github.com/catalinaseverino/proyecto-tareas/actions/runs/47381874145), 48 s.
 
 ## 5. Historial de versiones
 
