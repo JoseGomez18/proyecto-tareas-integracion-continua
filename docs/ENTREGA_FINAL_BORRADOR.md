@@ -14,7 +14,7 @@
 - Jenkins: `http://localhost:8080` durante la demostración local.
 - GitHub Actions: https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/actions
 - CircleCI: https://app.circleci.com/pipelines/circleci/9RtzwD5UvMBvw47etVAbhT/RFRzXAZrFULNaxwd4N6EzL
-- Video: `[PENDIENTE: enlace accesible para el docente]`
+- Video: `[PENDIENTE: enlace accesible para el docente]`; el [guion de cinco minutos](GUION_SUSTENTACION.md) está preparado.
 
 Este repositorio pertenece a Jose Gomez y conserva el historial completo de las entregas y del trabajo de integración continua. Los resultados históricos obtenidos en el repositorio original se identifican como tales más adelante.
 
@@ -41,15 +41,15 @@ Cambio de código -> push o pull request en GitHub
                   resultado y logs
 ```
 
-Jenkins usa `Poll SCM` con `H/2 * * * *` y ejecuta `Jenkinsfile`. GitHub Actions usa `.github/workflows/ci.yml`. CircleCI usa `.circleci/config.yml`; la GitHub App y el pipeline `build-and-test` ya están conectados, y el trigger **All pushes** aparece habilitado. Falta confirmar un run en su historial y registrar el resultado.
+Jenkins usa `Poll SCM` con `H/2 * * * *` y ejecuta `Jenkinsfile`. GitHub Actions usa `.github/workflows/ci.yml` en pushes y pull requests. CircleCI usa `.circleci/config.yml`; la GitHub App y el pipeline `build-and-test` ya están conectados, y el trigger **All pushes** aparece habilitado. Al 4 de diciembre, el historial seguía vacío. Coincidió con una incidencia oficial de CircleCI que retrasaba la lectura de datos de pipelines; se dejó de reintentar hasta que se resuelva.
 
 ## 3. Ejecuciones y comparación
 
 | Herramienta | Configuración | Ejecución medida | Tiempo | Costo o plan |
 |---|---|---|---:|---|
 | Jenkins | Pipeline local, `Jenkinsfile`, `Poll SCM` | Captura de Jenkins incluida en Entrega 3 | Promedio aproximado de 16 s según Stage View | `[PENDIENTE: recursos locales usados]` |
-| GitHub Actions | `.github/workflows/ci.yml`, push y pull request | [Ejecución exitosa en el repo de Jose](https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/actions/runs/47383713785) | 41 s | `[PENDIENTE: plan aplicado]` |
-| CircleCI | `.circleci/config.yml`, GitHub App, trigger habilitado para todos los pushes | `[PENDIENTE: primer run aún no aparece en el historial]` | `[PENDIENTE]` | `[PENDIENTE: plan aplicado]` |
+| GitHub Actions | `.github/workflows/ci.yml`, push y pull request | [Ejecución exitosa del commit `00aa2fe`](https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/actions/runs/47387379535) | 38 s (job; 42 s en la lista) | `[PENDIENTE: plan aplicado]` |
+| CircleCI | `.circleci/config.yml`, GitHub App, trigger habilitado para todos los pushes | `[PENDIENTE: el historial no muestra runs durante la incidencia]` | `[PENDIENTE]` | `[PENDIENTE: plan aplicado]` |
 
 **Recomendación del equipo:** `[PENDIENTE: decidir después de medir los tres servicios]`.
 
@@ -75,6 +75,8 @@ Las etiquetas Git `v0.1.0`, `v0.2.0` y `v0.3.0` ya se crearon sobre esos commits
 
 El borrador con cinco casos respaldados por commits y entregas anteriores está en `docs/PROBLEMAS_REALES.md`. Para el documento final, agregar las capturas o enlaces de evidencia y confirmar que el equipo reconoce cada caso como una experiencia real.
 
+El caso 6 registra la incidencia de CircleCI observada el 4 de diciembre de 2026. No concluir que el trigger falló hasta que CircleCI resuelva el retraso y se verifique de nuevo el historial.
+
 ## 7. Responsabilidades y opiniones
 
 | Integrante | Responsabilidad en esta entrega | Evidencia en commits | Opinión sobre las herramientas |
@@ -95,3 +97,4 @@ No asignar responsabilidades ni opiniones sin confirmarlas con cada integrante.
 - GitHub. (s. f.). *GitHub Actions documentation*. https://docs.github.com/en/actions
 - Jenkins. (s. f.). *Pipeline*. https://www.jenkins.io/doc/book/pipeline/
 - CircleCI. (s. f.). *Installing and using Docker Compose*. https://circleci.com/docs/guides/server/execute/docker-compose/
+- CircleCI. (2026, 4 de diciembre). *Issues with loading pipeline data*. https://stspg.io/24z0y8jyls4w

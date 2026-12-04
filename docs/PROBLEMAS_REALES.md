@@ -41,3 +41,11 @@ Este borrador reúne problemas respaldados por el historial del repositorio y la
 - **Solución:** agregar `db/Dockerfile` basado en la imagen oficial y `db/init.sql`, y configurar Compose para construir ambos servicios.
 - **Prevención:** verificar en cada cambio que el Build de CI muestre las imágenes `proyecto-tareas-app` y `proyecto-tareas-db` construidas desde el repositorio.
 - **Evidencia:** commits `dc6910b` y `ebc2a25`, archivos `db/Dockerfile`, `db/init.sql` y `docker-compose.yml`; descripción de la mejora en Entrega 3.
+
+## 6. El primer resultado de CircleCI no aparecía en el historial
+
+- **Síntoma:** el trigger **All pushes** estaba habilitado y los commits `e067c8c` y `00aa2fe` llegaron a `main`, pero el proyecto de CircleCI siguió mostrando “Commit a change to start running pipelines”.
+- **Causa observada:** durante la verificación, el estado oficial de CircleCI reportaba una incidencia de lectura de datos de pipelines y jobs. CircleCI indicó que el estado de las cargas podía demorarse, que los trabajos enviados podían seguir ejecutándose y pidió no reintentarlos. Esto coincide con la falta de resultados visibles, pero no demuestra por sí solo si este proyecto recibió el evento.
+- **Solución aplicada hasta ahora:** no volver a disparar el pipeline durante la incidencia. Revisar el historial y los checks de GitHub cuando CircleCI declare resuelta la incidencia; si sigue sin existir una ejecución, volver a comprobar el trigger y hacer un nuevo push de prueba.
+- **Prevención:** consultar `status.circleci.com` antes de diagnosticar una ausencia de resultados y guardar enlaces al run/check junto con su hora y duración.
+- **Evidencia:** [proyecto CircleCI](https://app.circleci.com/pipelines/circleci/9RtzwD5UvMBvw47etVAbhT/RFRzXAZrFULNaxwd4N6EzL), commits [`e067c8c`](https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/commit/e067c8c9815395f2ddccc78ade955f9bf9eb2d40) y [`00aa2fe`](https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/commit/00aa2fe3ac317799391e0bb9f13cd7d95ec94639), [incidencia oficial de CircleCI](https://stspg.io/24z0y8jyls4w).
