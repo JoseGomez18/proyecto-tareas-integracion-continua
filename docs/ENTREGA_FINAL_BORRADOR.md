@@ -41,7 +41,7 @@ Cambio de código -> push o pull request en GitHub
                   resultado y logs
 ```
 
-Jenkins usa `Poll SCM` con `H/2 * * * *` y ejecuta `Jenkinsfile`. GitHub Actions usa `.github/workflows/ci.yml`. CircleCI usa `.circleci/config.yml`; su ejecución en el servicio queda pendiente de conectar y verificar.
+Jenkins usa `Poll SCM` con `H/2 * * * *` y ejecuta `Jenkinsfile`. GitHub Actions usa `.github/workflows/ci.yml`. CircleCI usa `.circleci/config.yml`; la GitHub App y el pipeline `build-and-test` ya están conectados, y el trigger **All pushes** aparece habilitado. Falta confirmar un run en su historial y registrar el resultado.
 
 ## 3. Ejecuciones y comparación
 
@@ -49,7 +49,7 @@ Jenkins usa `Poll SCM` con `H/2 * * * *` y ejecuta `Jenkinsfile`. GitHub Actions
 |---|---|---|---:|---|
 | Jenkins | Pipeline local, `Jenkinsfile`, `Poll SCM` | Captura de Jenkins incluida en Entrega 3 | Promedio aproximado de 16 s según Stage View | `[PENDIENTE: recursos locales usados]` |
 | GitHub Actions | `.github/workflows/ci.yml`, push y pull request | [Ejecución exitosa en el repo de Jose](https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/actions/runs/47383713785) | 41 s | `[PENDIENTE: plan aplicado]` |
-| CircleCI | `.circleci/config.yml`, trigger para todos los pushes | `[PENDIENTE: registrar primer run después del push de activación]` | `[PENDIENTE]` | `[PENDIENTE: plan aplicado]` |
+| CircleCI | `.circleci/config.yml`, GitHub App, trigger habilitado para todos los pushes | `[PENDIENTE: primer run aún no aparece en el historial]` | `[PENDIENTE]` | `[PENDIENTE: plan aplicado]` |
 
 **Recomendación del equipo:** `[PENDIENTE: decidir después de medir los tres servicios]`.
 

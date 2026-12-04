@@ -249,11 +249,11 @@ La configuración está en `.circleci/config.yml` y utiliza el ejecutor Linux `m
 
 Proyecto CircleCI: <https://app.circleci.com/pipelines/circleci/9RtzwD5UvMBvw47etVAbhT/RFRzXAZrFULNaxwd4N6EzL>.
 
-Después de conectar el repositorio a CircleCI, el servicio debe ejecutar el pipeline en los cambios de ramas y pull requests. El flujo se valida desde el historial de CircleCI; allí se deben registrar los tiempos medidos para la comparación final.
+CircleCI quedó conectado mediante su GitHub App, con `main` como rama de configuración/código y el trigger **All pushes** habilitado. Ese trigger ejecuta el pipeline en cada push; los pull requests también deben verificarse y configurarse si se requiere que corran antes de integrar. El primer run todavía debe confirmarse en el historial de CircleCI.
 
 La configuración debe mantenerse alineada con `.github/workflows/ci.yml` y `Jenkinsfile`: las tres herramientas comprueban la aplicación y su comunicación con PostgreSQL.
 
-Para activar CircleCI, una persona con permisos administrativos sobre el repositorio debe conectar la aplicación de CircleCI con GitHub. Luego debe verificar en CircleCI que el pipeline se dispare en un cambio. No se necesitan secretos de despliegue para ejecutar estas pruebas.
+La aplicación de CircleCI está instalada para este repositorio y el pipeline `build-and-test` apunta a `.circleci/config.yml`. No se necesitan secretos de despliegue para ejecutar estas pruebas.
 
 ## Historial de cambios
 
