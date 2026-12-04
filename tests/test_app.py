@@ -6,7 +6,7 @@ def test_index():
     response = client.get("/")
 
     assert response.status_code == 200
-    assert response.json["nombre"] == "Nombre incorrecto para comprobar el build fallido"
+    assert response.json["nombre"] == "API de tareas"
 
 
 def test_health():
