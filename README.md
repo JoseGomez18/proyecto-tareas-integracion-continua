@@ -247,6 +247,8 @@ GitHub Actions valida el proyecto en la nube. Para la entrega final, CircleCI ej
 
 La configuración está en `.circleci/config.yml` y utiliza el ejecutor Linux `machine` para disponer de Docker Engine y Docker Compose. CircleCI ejecuta las pruebas unitarias, construye las imágenes de Flask y PostgreSQL, inicia ambos servicios, espera a que estén saludables y prueba la operación POST/GET. Si la ejecución falla, muestra los logs de Compose; al final limpia los servicios y el volumen temporal.
 
+Proyecto CircleCI: <https://app.circleci.com/pipelines/circleci/9RtzwD5UvMBvw47etVAbhT/RFRzXAZrFULNaxwd4N6EzL>.
+
 Después de conectar el repositorio a CircleCI, el servicio debe ejecutar el pipeline en los cambios de ramas y pull requests. El flujo se valida desde el historial de CircleCI; allí se deben registrar los tiempos medidos para la comparación final.
 
 La configuración debe mantenerse alineada con `.github/workflows/ci.yml` y `Jenkinsfile`: las tres herramientas comprueban la aplicación y su comunicación con PostgreSQL.

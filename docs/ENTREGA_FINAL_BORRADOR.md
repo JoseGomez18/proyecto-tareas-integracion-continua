@@ -13,7 +13,7 @@
 - Repositorio: https://github.com/JoseGomez18/proyecto-tareas-integracion-continua
 - Jenkins: `http://localhost:8080` durante la demostración local.
 - GitHub Actions: https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/actions
-- CircleCI: `[PENDIENTE: conectar la cuenta de Jose y registrar el primer build]`
+- CircleCI: https://app.circleci.com/pipelines/circleci/9RtzwD5UvMBvw47etVAbhT/RFRzXAZrFULNaxwd4N6EzL
 - Video: `[PENDIENTE: enlace accesible para el docente]`
 
 Este repositorio pertenece a Jose Gomez y conserva el historial completo de las entregas y del trabajo de integración continua. Los resultados históricos obtenidos en el repositorio original se identifican como tales más adelante.
@@ -49,7 +49,7 @@ Jenkins usa `Poll SCM` con `H/2 * * * *` y ejecuta `Jenkinsfile`. GitHub Actions
 |---|---|---|---:|---|
 | Jenkins | Pipeline local, `Jenkinsfile`, `Poll SCM` | Captura de Jenkins incluida en Entrega 3 | Promedio aproximado de 16 s según Stage View | `[PENDIENTE: recursos locales usados]` |
 | GitHub Actions | `.github/workflows/ci.yml`, push y pull request | [Ejecución exitosa en el repo de Jose](https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/actions/runs/47383713785) | 41 s | `[PENDIENTE: plan aplicado]` |
-| CircleCI | `.circleci/config.yml`, trigger conectado a GitHub | `[PENDIENTE: enlace a run comparable]` | `[PENDIENTE]` | `[PENDIENTE: plan aplicado]` |
+| CircleCI | `.circleci/config.yml`, trigger para todos los pushes | `[PENDIENTE: registrar primer run después del push de activación]` | `[PENDIENTE]` | `[PENDIENTE: plan aplicado]` |
 
 **Recomendación del equipo:** `[PENDIENTE: decidir después de medir los tres servicios]`.
 
