@@ -47,11 +47,11 @@ Jenkins usa `Poll SCM` con `H/2 * * * *` y ejecuta `Jenkinsfile`. GitHub Actions
 
 | Herramienta | Configuración | Ejecución medida | Tiempo | Costo o plan |
 |---|---|---|---:|---|
-| Jenkins | Pipeline local, `Jenkinsfile`, `Poll SCM` | Captura de Jenkins incluida en Entrega 3 | Promedio aproximado de 16 s según Stage View | `[PENDIENTE: recursos locales usados]` |
-| GitHub Actions | `.github/workflows/ci.yml`, push y pull request | [Ejecución exitosa del commit `00aa2fe`](https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/actions/runs/47387379535) | 38 s (job; 42 s en la lista) | `[PENDIENTE: plan aplicado]` |
-| CircleCI | `.circleci/config.yml`, GitHub App, trigger habilitado para todos los pushes | `[PENDIENTE: el historial no muestra runs durante la incidencia]` | `[PENDIENTE]` | `[PENDIENTE: plan aplicado]` |
+| Jenkins | Pipeline local, `Jenkinsfile`, `Poll SCM` | Captura de Jenkins incluida en Entrega 3 | Promedio aproximado de 16 s según Stage View | Software libre; costo de la máquina local no medido |
+| GitHub Actions | `.github/workflows/ci.yml`, push y pull request | [Ejecución exitosa del commit `00aa2fe`](https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/actions/runs/47387379535) | 38 s (job; 42 s en la lista) | GitHub Free; facturación de Actions observada: US$0.00 cobrado hasta ahora; el panel muestra US$0.07 bruto cubierto por uso incluido |
+| CircleCI | `.circleci/config.yml`, GitHub App, trigger habilitado para todos los pushes | Historial sin runs visibles; el plan registra 69 créditos y 3 minutos agregados de cómputo para este proyecto en el ciclo actual | `[PENDIENTE: no hay detalle por run durante la incidencia]` | Plan Free: 30,000 créditos/mes; facturación actual US$0.00 |
 
-**Recomendación del equipo:** `[PENDIENTE: decidir después de medir los tres servicios]`.
+**Recomendación provisional para este proyecto:** GitHub Actions es la opción más sencilla para el CI en la nube porque el código ya está en GitHub, corre tanto en push como en pull request y el panel de esta cuenta muestra que el uso actual quedó dentro de la cuota incluida. CircleCI se mantiene como segundo servicio requerido, pero falta obtener un historial visible y medir su duración real. El equipo debe confirmar esta recomendación.
 
 ## 4. Build fallido y corrección
 
@@ -81,11 +81,11 @@ El caso 6 registra la incidencia de CircleCI observada el 4 de diciembre de 2026
 
 | Integrante | Responsabilidad en esta entrega | Evidencia en commits | Opinión sobre las herramientas |
 |---|---|---|---|
-| Catalina Severino Giraldo | `[PENDIENTE: confirmar con el equipo]` | `[PENDIENTE]` | `[PENDIENTE: texto aprobado por Catalina]` |
-| Jose Gomez Escobar | `[PENDIENTE: confirmar con el equipo]` | `[PENDIENTE]` | `[PENDIENTE: texto aprobado por Jose]` |
-| Raúl Santiago Piza Téllez | `[PENDIENTE: confirmar con el equipo]` | `[PENDIENTE]` | `[PENDIENTE: texto aprobado por Raúl]` |
+| Catalina Severino Giraldo | Aplicación Flask/PostgreSQL, Docker Compose y pipeline Jenkins en las entregas previas | Commits de la Entrega 1–3, incluidos `91ba9ab`, `34484b9` y `ebc2a25` | `[PENDIENTE: opinión de Catalina]` |
+| Jose Gomez Escobar | Integración de CircleCI y consolidación de la evidencia/documentación final | Commits `453f47f` y `e204ac6`–`81a04db`; el commit local `81a04db` aún no se ha publicado | `[PENDIENTE: opinión de Jose]` |
+| Raúl Santiago Piza Téllez | `[PENDIENTE: confirmar su responsabilidad en esta entrega]` | No aparecen commits con su autoría en el historial del repositorio revisado | `[PENDIENTE: opinión de Raúl]` |
 
-No asignar responsabilidades ni opiniones sin confirmarlas con cada integrante.
+Las responsabilidades anteriores de Catalina y Jose se describen según el historial de commits; el equipo debe confirmar la división para esta entrega. No atribuir una opinión a un integrante sin que la haya expresado.
 
 ## 8. Conclusiones
 
@@ -97,4 +97,7 @@ No asignar responsabilidades ni opiniones sin confirmarlas con cada integrante.
 - GitHub. (s. f.). *GitHub Actions documentation*. https://docs.github.com/en/actions
 - Jenkins. (s. f.). *Pipeline*. https://www.jenkins.io/doc/book/pipeline/
 - CircleCI. (s. f.). *Installing and using Docker Compose*. https://circleci.com/docs/guides/server/execute/docker-compose/
+- CircleCI. (s. f.). *CircleCI plans overview*. https://circleci.com/docs/guides/plans-pricing/plan-free/
 - CircleCI. (2026, 4 de diciembre). *Issues with loading pipeline data*. https://stspg.io/24z0y8jyls4w
+- GitHub. (s. f.). *Billing and usage for GitHub Actions*. https://docs.github.com/en/actions/concepts/billing-and-usage
+- Jenkins. (s. f.). *MIT License*. https://www.jenkins.io/license/
