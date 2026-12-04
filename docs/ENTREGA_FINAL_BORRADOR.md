@@ -13,7 +13,7 @@
 - Repositorio: https://github.com/JoseGomez18/proyecto-tareas-integracion-continua
 - Jenkins: `http://localhost:8080` durante la demostración local.
 - GitHub Actions: https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/actions
-- CircleCI: `[PENDIENTE: enlace del proyecto y del historial de ejecuciones]`
+- CircleCI: `[PENDIENTE: conectar la cuenta de Jose y registrar el primer build]`
 - Video: `[PENDIENTE: enlace accesible para el docente]`
 
 Este repositorio pertenece a Jose Gomez y conserva el historial completo de las entregas y del trabajo de integración continua. Los resultados históricos obtenidos en el repositorio original se identifican como tales más adelante.
@@ -48,7 +48,7 @@ Jenkins usa `Poll SCM` con `H/2 * * * *` y ejecuta `Jenkinsfile`. GitHub Actions
 | Herramienta | Configuración | Ejecución medida | Tiempo | Costo o plan |
 |---|---|---|---:|---|
 | Jenkins | Pipeline local, `Jenkinsfile`, `Poll SCM` | Captura de Jenkins incluida en Entrega 3 | Promedio aproximado de 16 s según Stage View | `[PENDIENTE: recursos locales usados]` |
-| GitHub Actions | `.github/workflows/ci.yml`, push y pull request | [Ejecución exitosa de la configuración](https://github.com/catalinaseverino/proyecto-tareas/actions/runs/47381575746) | 36 s según el resumen de la ejecución | `[PENDIENTE: plan aplicado]` |
+| GitHub Actions | `.github/workflows/ci.yml`, push y pull request | [Ejecución exitosa en el repo de Jose](https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/actions/runs/47383713785) | 41 s | `[PENDIENTE: plan aplicado]` |
 | CircleCI | `.circleci/config.yml`, trigger conectado a GitHub | `[PENDIENTE: enlace a run comparable]` | `[PENDIENTE]` | `[PENDIENTE: plan aplicado]` |
 
 **Recomendación del equipo:** `[PENDIENTE: decidir después de medir los tres servicios]`.
@@ -57,9 +57,9 @@ Jenkins usa `Poll SCM` con `H/2 * * * *` y ejecuta `Jenkinsfile`. GitHub Actions
 
 La Entrega 2 documenta una ejecución fallida de Jenkins por una indentación incorrecta en el código Python de la prueba. La corrección produjo un build exitoso posterior. En GitHub Actions se hizo una prueba controlada en una rama separada: se cambió deliberadamente la expectativa de una prueba para comprobar que el pipeline detectara el error, y luego se restauró el valor correcto. Presentarla como demostración controlada, no como un error espontáneo del equipo.
 
-- Run fallido de GitHub Actions: [build fallido por la expectativa incorrecta](https://github.com/catalinaseverino/proyecto-tareas/actions/runs/47381740617).
+- Run fallido de GitHub Actions: [build fallido por la expectativa incorrecta](https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/actions/runs/47383737290), 14 s.
 - Cambio correctivo: commit `f62a07c`, que restableció la expectativa válida de la API.
-- Run exitoso posterior: [prueba corregida](https://github.com/catalinaseverino/proyecto-tareas/actions/runs/47381874145), 48 s.
+- Run exitoso posterior: [prueba corregida](https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/actions/runs/47383808075), 44 s.
 
 ## 5. Historial de versiones
 
