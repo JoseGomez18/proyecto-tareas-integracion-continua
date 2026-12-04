@@ -32,7 +32,7 @@ Este borrador reúne problemas respaldados por el historial del repositorio y la
 - **Causa:** el comando Python de varias líneas tenía una indentación incompatible con la forma en que el shell lo ejecutaba.
 - **Solución:** corregir el comando y ejecutar de nuevo el pipeline; el build posterior terminó correctamente.
 - **Prevención:** mover la prueba a un archivo Python versionado o mantener un comando de shell cuya indentación haya sido validada.
-- **Evidencia:** salida de consola y build corregido en *IntegracionContinua-Entrega2Corregido.pdf*, páginas 31–32; commit [`34484b9`](https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/commit/34484b9).
+- **Evidencia:** salida de consola en [la captura adjunta](evidencias/jenkins_error_indentacion_entrega2.png) y en *IntegracionContinua-Entrega2Corregido.pdf*, p. 32; historial Jenkins en Entrega 2, p. 33; commit [`34484b9`](https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/commit/34484b9).
 
 ## 5. La imagen de PostgreSQL no se construía desde el proyecto
 

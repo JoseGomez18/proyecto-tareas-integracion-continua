@@ -47,7 +47,7 @@ Jenkins usa `Poll SCM` con `H/2 * * * *` y ejecuta `Jenkinsfile`. GitHub Actions
 
 | Herramienta | Configuración | Ejecución medida | Tiempo | Costo o plan |
 |---|---|---|---:|---|
-| Jenkins | Pipeline local, `Jenkinsfile`, `Poll SCM` | Captura de Jenkins incluida en Entrega 3 | Promedio aproximado de 16 s según Stage View | Software bajo licencia MIT; costo de la máquina local no medido (Jenkins, s. f.) |
+| Jenkins | Pipeline local, `Jenkinsfile`, `Poll SCM` | Stage View histórica en Entrega 2, p. 33 | Promedio aproximado de 15 s según Stage View | Software bajo licencia MIT; costo de la máquina local no medido (Jenkins, s. f.) |
 | GitHub Actions | `.github/workflows/ci.yml`, push y pull request | [Ejecución exitosa del commit `00aa2fe`](https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/actions/runs/47387379535) | 38 s (job; 42 s en la lista) | GitHub Free; facturación de Actions observada: US$0.00 cobrado hasta ahora; el panel muestra US$0.07 bruto cubierto por uso incluido (GitHub, s. f.) |
 | CircleCI | `.circleci/config.yml`, GitHub App, trigger habilitado para todos los pushes | Historial sin runs visibles; el plan registra 69 créditos y 3 minutos agregados de cómputo para este proyecto en el ciclo actual | No disponible: el historial no muestra una ejecución atribuible a este cambio; los 3 minutos son uso agregado del proyecto y no identifican un run. | Plan Free: 30,000 créditos/mes; facturación actual US$0.00 (CircleCI, s. f.) |
 
@@ -73,7 +73,7 @@ Las etiquetas Git `v0.1.0`, `v0.2.0` y `v0.3.0` ya se crearon sobre esos commits
 
 ## 6. Problemas y soluciones
 
-La evidencia y el análisis de seis casos están en `docs/PROBLEMAS_REALES.md`. Los casos 1–4 y 6 describen dificultades observadas en el historial y los registros; el caso 5 corresponde a una observación de la retroalimentación del curso, no a una caída de ejecución. Antes de entregar, el equipo debe confirmar que reconoce cada experiencia e incorporar capturas propias de las consolas y commits.
+La evidencia y el análisis de seis casos están en `docs/PROBLEMAS_REALES.md`. Las capturas adjuntas se inventarían en `docs/evidencias/README.md`; proceden de las entregas previas y no se presentan como ejecuciones actuales. Los casos 1–4 y 6 describen dificultades observadas en el historial y los registros; el caso 5 corresponde a una observación de la retroalimentación del curso, no a una caída de ejecución. Antes de entregar, el equipo debe confirmar que reconoce cada experiencia e incorporar capturas propias de las consolas y commits.
 
 El caso 6 registra la incidencia de CircleCI observada el 4 de diciembre de 2026. No concluir que el trigger falló hasta que CircleCI resuelva el retraso y se verifique de nuevo el historial.
 
@@ -89,7 +89,7 @@ Las responsabilidades anteriores de Catalina y Jose se describen según el histo
 
 ## 8. Conclusiones
 
-En esta implementación, la misma ruta de construcción y pruebas se expresa en Jenkins, GitHub Actions y CircleCI. Ya hay evidencia de éxito en Jenkins (promedio histórico aproximado de 16 segundos en Stage View) y GitHub Actions (38 segundos de job; 42 segundos en la lista). CircleCI tiene la configuración y el trigger listos, pero su historial no ofrece una ejecución verificable durante la incidencia activa; por eso no se presenta una comparación completa de tiempos. Recomendamos mantener GitHub Actions como CI de nube principal y Jenkins para aprender y validar en la infraestructura local, y dejar CircleCI como servicio alternativo hasta medirlo una vez se normalice. Los tres integrantes deben ratificar esta conclusión y agregar su opinión individual.
+En esta implementación, la misma ruta de construcción y pruebas se expresa en Jenkins, GitHub Actions y CircleCI. Ya hay evidencia de éxito en Jenkins (promedio histórico aproximado de 15 segundos en Stage View) y GitHub Actions (38 segundos de job; 42 segundos en la lista). CircleCI tiene la configuración y el trigger listos, pero su historial no ofrece una ejecución verificable durante la incidencia activa; por eso no se presenta una comparación completa de tiempos. Recomendamos mantener GitHub Actions como CI de nube principal y Jenkins para aprender y validar en la infraestructura local, y dejar CircleCI como servicio alternativo hasta medirlo una vez se normalice. Los tres integrantes deben ratificar esta conclusión y agregar su opinión individual.
 
 ## 9. Cierre pendiente antes de entregar
 
