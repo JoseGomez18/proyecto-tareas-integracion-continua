@@ -104,11 +104,11 @@ Estos elementos requieren acciones o datos del equipo que no se pueden completar
 
 ## 10. Referencias
 
-- Docker, Inc. (s. f.). *Docker Compose overview*. https://docs.docker.com/compose/
-- GitHub. (s. f.). *GitHub Actions documentation*. https://docs.github.com/en/actions
-- Jenkins. (s. f.). *Pipeline*. https://www.jenkins.io/doc/book/pipeline/
-- CircleCI. (s. f.). *Installing and using Docker Compose*. https://circleci.com/docs/guides/server/execute/docker-compose/
 - CircleCI. (s. f.). *CircleCI plans overview*. https://circleci.com/docs/guides/plans-pricing/plan-free/
+- CircleCI. (s. f.). *Installing and using Docker Compose*. https://circleci.com/docs/guides/server/execute/docker-compose/
 - CircleCI. (2026, 4 de diciembre). *Issues with loading pipeline data*. https://stspg.io/24z0y8jyls4w
+- Docker, Inc. (s. f.). *Docker Compose overview*. https://docs.docker.com/compose/
 - GitHub. (s. f.). *Billing and usage for GitHub Actions*. https://docs.github.com/en/actions/concepts/billing-and-usage
+- GitHub. (s. f.). *GitHub Actions documentation*. https://docs.github.com/en/actions
 - Jenkins. (s. f.). *MIT License*. https://www.jenkins.io/license/
+- Jenkins. (s. f.). *Pipeline*. https://www.jenkins.io/doc/book/pipeline/
