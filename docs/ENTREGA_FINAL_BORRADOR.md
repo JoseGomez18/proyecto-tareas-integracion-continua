@@ -6,7 +6,7 @@
 **Equipo:** Catalina Severino Giraldo, Jose Gomez Escobar y Raúl Santiago Piza Téllez  
 **Fecha límite:** 8 de diciembre de 2026
 
-> Borrador de trabajo. Completar todos los campos marcados `[PENDIENTE]` con evidencia real antes de convertirlo en el documento final.
+> Documento de trabajo con evidencia disponible al 4 de diciembre de 2026. Los pendientes del cierre están enumerados en la sección 10; no se atribuyen opiniones ni ejecuciones que no estén verificadas.
 
 ## 1. Repositorio y servicios
 
@@ -20,7 +20,7 @@ Este repositorio pertenece a Jose Gomez y conserva el historial completo de las 
 
 ## 2. Propósito y arquitectura
 
-El proyecto implementa una API de tareas con Flask y PostgreSQL. Docker Compose ejecuta la aplicación y la base de datos en servicios separados dentro de la red `tareas-net`. La aplicación se conecta a la base de datos mediante el hostname interno `db`. PostgreSQL conserva sus datos en un volumen.
+El proyecto implementa una API de tareas con Flask y PostgreSQL. Docker Compose ejecuta la aplicación y la base de datos en servicios separados dentro de la red `tareas-net`. La aplicación se conecta a la base de datos mediante el hostname interno `db`. PostgreSQL conserva sus datos en un volumen (Docker, s. f.).
 
 La imagen de Flask se construye desde `app/Dockerfile`. La imagen del servicio PostgreSQL se construye desde `db/Dockerfile`, basado en `postgres:16.6-alpine`; `db/init.sql` crea el esquema inicial.
 
@@ -41,17 +41,17 @@ Cambio de código -> push o pull request en GitHub
                   resultado y logs
 ```
 
-Jenkins usa `Poll SCM` con `H/2 * * * *` y ejecuta `Jenkinsfile`. GitHub Actions usa `.github/workflows/ci.yml` en pushes y pull requests. CircleCI usa `.circleci/config.yml`; la GitHub App y el pipeline `build-and-test` ya están conectados, y el trigger **All pushes** aparece habilitado. Al 4 de diciembre, el historial seguía vacío. Coincidió con una incidencia oficial de CircleCI que retrasaba la lectura de datos de pipelines; se dejó de reintentar hasta que se resuelva.
+Jenkins usa `Poll SCM` con `H/2 * * * *` y ejecuta `Jenkinsfile`. GitHub Actions usa `.github/workflows/ci.yml` en pushes y pull requests. CircleCI usa `.circleci/config.yml`; la GitHub App y el pipeline `build-and-test` ya están conectados, y el trigger **All pushes** aparece habilitado. Al 4 de diciembre de 2026, el historial seguía vacío. CircleCI reportó una incidencia activa: los trabajos enviados seguían ejecutándose, pero la consulta de pipelines, jobs, métricas y notificaciones tenía retrasos. A las 16:56 UTC indicó que monitoreaba la recuperación; la incidencia seguía abierta al revisar el estado. Se dejó de reintentar mientras CircleCI pide no repetir las cargas (CircleCI, 2026).
 
 ## 3. Ejecuciones y comparación
 
 | Herramienta | Configuración | Ejecución medida | Tiempo | Costo o plan |
 |---|---|---|---:|---|
-| Jenkins | Pipeline local, `Jenkinsfile`, `Poll SCM` | Captura de Jenkins incluida en Entrega 3 | Promedio aproximado de 16 s según Stage View | Software libre; costo de la máquina local no medido |
-| GitHub Actions | `.github/workflows/ci.yml`, push y pull request | [Ejecución exitosa del commit `00aa2fe`](https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/actions/runs/47387379535) | 38 s (job; 42 s en la lista) | GitHub Free; facturación de Actions observada: US$0.00 cobrado hasta ahora; el panel muestra US$0.07 bruto cubierto por uso incluido |
-| CircleCI | `.circleci/config.yml`, GitHub App, trigger habilitado para todos los pushes | Historial sin runs visibles; el plan registra 69 créditos y 3 minutos agregados de cómputo para este proyecto en el ciclo actual | `[PENDIENTE: no hay detalle por run durante la incidencia]` | Plan Free: 30,000 créditos/mes; facturación actual US$0.00 |
+| Jenkins | Pipeline local, `Jenkinsfile`, `Poll SCM` | Captura de Jenkins incluida en Entrega 3 | Promedio aproximado de 16 s según Stage View | Software bajo licencia MIT; costo de la máquina local no medido (Jenkins, s. f.) |
+| GitHub Actions | `.github/workflows/ci.yml`, push y pull request | [Ejecución exitosa del commit `00aa2fe`](https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/actions/runs/47387379535) | 38 s (job; 42 s en la lista) | GitHub Free; facturación de Actions observada: US$0.00 cobrado hasta ahora; el panel muestra US$0.07 bruto cubierto por uso incluido (GitHub, s. f.) |
+| CircleCI | `.circleci/config.yml`, GitHub App, trigger habilitado para todos los pushes | Historial sin runs visibles; el plan registra 69 créditos y 3 minutos agregados de cómputo para este proyecto en el ciclo actual | No disponible: el historial no muestra una ejecución atribuible a este cambio; los 3 minutos son uso agregado del proyecto y no identifican un run. | Plan Free: 30,000 créditos/mes; facturación actual US$0.00 (CircleCI, s. f.) |
 
-**Recomendación provisional para este proyecto:** GitHub Actions es la opción más sencilla para el CI en la nube porque el código ya está en GitHub, corre tanto en push como en pull request y el panel de esta cuenta muestra que el uso actual quedó dentro de la cuota incluida. CircleCI se mantiene como segundo servicio requerido, pero falta obtener un historial visible y medir su duración real. El equipo debe confirmar esta recomendación.
+**Conclusión provisional:** GitHub Actions es la opción más conveniente para este proyecto por su integración directa con GitHub y porque ya hay una ejecución medida exitosa; la cuenta muestra US$0.00 facturados por Actions hasta la fecha observada. Jenkins aporta control local y la experiencia de pipeline como código, con costo de máquina/electricidad aún sin medir. CircleCI queda configurado como segundo servicio, pero no se puede comparar su duración ni afirmar el resultado de una ejecución porque su historial está afectado por una incidencia abierta. La recomendación final debe ratificarse con el equipo después de verificar CircleCI.
 
 ## 4. Build fallido y corrección
 
@@ -73,7 +73,7 @@ Las etiquetas Git `v0.1.0`, `v0.2.0` y `v0.3.0` ya se crearon sobre esos commits
 
 ## 6. Problemas y soluciones
 
-El borrador con cinco casos respaldados por commits y entregas anteriores está en `docs/PROBLEMAS_REALES.md`. Para el documento final, agregar las capturas o enlaces de evidencia y confirmar que el equipo reconoce cada caso como una experiencia real.
+La evidencia y el análisis de seis casos están en `docs/PROBLEMAS_REALES.md`. Los casos 1–4 y 6 describen dificultades observadas en el historial y los registros; el caso 5 corresponde a una observación de la retroalimentación del curso, no a una caída de ejecución. Antes de entregar, el equipo debe confirmar que reconoce cada experiencia e incorporar capturas propias de las consolas y commits.
 
 El caso 6 registra la incidencia de CircleCI observada el 4 de diciembre de 2026. No concluir que el trigger falló hasta que CircleCI resuelva el retraso y se verifique de nuevo el historial.
 
@@ -89,9 +89,20 @@ Las responsabilidades anteriores de Catalina y Jose se describen según el histo
 
 ## 8. Conclusiones
 
-`[PENDIENTE: concluir con base en los tiempos, resultados y experiencias reales de los tres servicios.]`
+En esta implementación, la misma ruta de construcción y pruebas se expresa en Jenkins, GitHub Actions y CircleCI. Ya hay evidencia de éxito en Jenkins (promedio histórico aproximado de 16 segundos en Stage View) y GitHub Actions (38 segundos de job; 42 segundos en la lista). CircleCI tiene la configuración y el trigger listos, pero su historial no ofrece una ejecución verificable durante la incidencia activa; por eso no se presenta una comparación completa de tiempos. Recomendamos mantener GitHub Actions como CI de nube principal y Jenkins para aprender y validar en la infraestructura local, y dejar CircleCI como servicio alternativo hasta medirlo una vez se normalice. Los tres integrantes deben ratificar esta conclusión y agregar su opinión individual.
 
-## 9. Referencias
+## 9. Cierre pendiente antes de entregar
+
+Estos elementos requieren acciones o datos del equipo que no se pueden completar a partir del repositorio:
+
+1. Esperar a que CircleCI resuelva la incidencia, volver a revisar el historial y obtener un run exitoso atribuible a un commit reciente. Medir la duración y guardar una captura. Si la incidencia ya está resuelta y no aparece el pipeline, revisar trigger/configuración y hacer un único push de prueba.
+2. Grabar la sustentación de máximo cinco minutos, con un cambio que dispare los tres sistemas, mostrar las pruebas y el resultado, y dar una intervención visible a cada integrante. Pegar el enlace accesible al docente en el documento.
+3. Completar las opiniones de Catalina, Jose y Raúl sobre cada herramienta, y confirmar la responsabilidad real de Raúl. No inventar opiniones ni atribuir tareas sin validación.
+4. Añadir capturas propias: Jenkins con el build, GitHub Actions con éxito y fallo/corrección, CircleCI con ejecución exitosa, etiquetas en GitHub y evidencia de los casos de solución de problemas.
+5. Confirmar entre el equipo los seis problemas documentados y quién hizo cada aporte. Publicar los dos commits locales de documentación después de que CircleCI salga de la incidencia.
+6. Revisar que el video y el documento final abran con los permisos del docente. La publicación de imágenes en Docker Hub/GHCR es una mejora para el nivel Excelente en el segundo servicio, pero no es requisito mínimo.
+
+## 10. Referencias
 
 - Docker, Inc. (s. f.). *Docker Compose overview*. https://docs.docker.com/compose/
 - GitHub. (s. f.). *GitHub Actions documentation*. https://docs.github.com/en/actions
