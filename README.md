@@ -1,4 +1,4 @@
-# Proyecto Tareas — Entrega 2
+# Proyecto Tareas — Integración continua
 
 Aplicación web para gestionar tareas mediante una API desarrollada con Python y Flask. La aplicación utiliza PostgreSQL como segundo servicio y se ejecuta con Docker Compose. En esta entrega se integra Jenkins como gestor del pipeline de integración continua.
 
@@ -21,7 +21,7 @@ La aplicación se conecta a PostgreSQL mediante el nombre interno del servicio `
 ## Estructura del repositorio
 
 ```text
-proyecto-tareas-entrega2/
+proyecto-tareas/
 ├── app/
 │   ├── Dockerfile
 │   ├── __init__.py
@@ -34,10 +34,15 @@ proyecto-tareas-entrega2/
 │   └── test_app.py
 ├── jenkins/
 │   └── Dockerfile
+├── .circleci/config.yml
 ├── .github/workflows/ci.yml
+├── docs/
+│   ├── ENTREGA_FINAL_BORRADOR.md
+│   └── PROBLEMAS_REALES.md
 ├── .dockerignore
 ├── .env.example
 ├── .gitignore
+├── CHANGELOG.md
 ├── docker-compose.yml
 ├── docker-compose.jenkins.yml
 ├── Jenkinsfile
@@ -236,7 +241,21 @@ El workflow `.github/workflows/ci.yml` se conserva como verificación adicional 
 6. Muestra los logs si la integración falla.
 7. Detiene y limpia los servicios.
 
-La entrega se centra en Jenkins, pero GitHub Actions permite mantener una segunda validación automática del proyecto.
+GitHub Actions valida el proyecto en la nube. Para la entrega final, CircleCI ejecuta un flujo equivalente como segundo servicio de CI en la nube.
+
+## CircleCI
+
+La configuración está en `.circleci/config.yml` y utiliza el ejecutor Linux `machine` para disponer de Docker Engine y Docker Compose. CircleCI ejecuta las pruebas unitarias, construye las imágenes de Flask y PostgreSQL, inicia ambos servicios, espera a que estén saludables y prueba la operación POST/GET. Si la ejecución falla, muestra los logs de Compose; al final limpia los servicios y el volumen temporal.
+
+Después de conectar el repositorio a CircleCI, el servicio debe ejecutar el pipeline en los cambios de ramas y pull requests. El flujo se valida desde el historial de CircleCI; allí se deben registrar los tiempos medidos para la comparación final.
+
+La configuración debe mantenerse alineada con `.github/workflows/ci.yml` y `Jenkinsfile`: las tres herramientas comprueban la aplicación y su comunicación con PostgreSQL.
+
+Para activar CircleCI, una persona con permisos administrativos sobre el repositorio debe conectar la aplicación de CircleCI con GitHub. Luego debe verificar en CircleCI que el pipeline se dispare en un cambio. No se necesitan secretos de despliegue para ejecutar estas pruebas.
+
+## Historial de cambios
+
+El archivo [`CHANGELOG.md`](CHANGELOG.md) resume las versiones por entrega y relaciona cada hito con su commit de referencia. Las etiquetas semánticas se deben crear sobre esos commits antes de publicar la versión final.
 
 ## Seguridad y buenas prácticas
 
