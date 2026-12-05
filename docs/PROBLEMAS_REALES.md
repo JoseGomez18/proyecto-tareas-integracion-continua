@@ -1,43 +1,45 @@
-# Problemas reales y cómo se resolvieron
+# Problemas y soluciones
 
-Este borrador reúne problemas respaldados por el historial del repositorio y las entregas previas. Antes de entregar, agreguen las capturas o enlaces directos a cada ejecución. El caso 5 fue una observación de retroalimentación académica, no una caída de ejecución.
+Los siguientes casos describen incidencias o advertencias encontradas durante la configuración y ejecución del proyecto. Cada caso resume su causa, la corrección aplicada o recomendada, una medida preventiva y la evidencia disponible.
 
-## 1. Pytest no se ejecutaba desde el contexto esperado
+## 1. Descubrimiento de las pruebas en GitHub Actions
 
-- **Síntoma:** el workflow necesitó cambiar la forma de invocar las pruebas.
-- **Causa:** ejecutar `pytest` directamente no resolvía de forma confiable el módulo local `app` en ese contexto.
-- **Solución:** usar `python -m pytest`, que ejecuta pytest desde el intérprete configurado para el job.
-- **Prevención:** usar el mismo comando localmente y en los servicios de CI.
-- **Evidencia:** commit `7142221` modifica el comando de `.github/workflows/ci.yml`. Agregar el log de la ejecución previa si aún está disponible.
+- **Causa:** ejecutar `pytest` como comando directo no resolvía consistentemente el módulo local `app` en el entorno del workflow.
+- **Solución:** invocar las pruebas con `python -m pytest`.
+- **Prevención:** mantener el mismo comando en el entorno local y en CI.
+- **Evidencia:** [commit 7142221](https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/commit/7142221), que actualiza el comando del workflow.
 
-## 2. La aplicación podía intentar conectarse a PostgreSQL por `localhost`
+## 2. Dirección de PostgreSQL dentro de Docker
 
-- **Síntoma:** la aplicación dentro del contenedor no tenía una dirección válida de base de datos si faltaba configuración.
-- **Causa:** el código tenía una URL predeterminada con host `localhost`. Dentro del contenedor de Flask, `localhost` apunta a ese contenedor y no al servicio de PostgreSQL.
-- **Solución:** exigir `DATABASE_URL` y configurar Compose para conectarse al servicio `db`.
-- **Prevención:** mantener la dirección de base de datos en el entorno, usar `db:5432` dentro de Compose y no usar `localhost` como host interno.
-- **Evidencia:** commit `64953a0` y archivo `docker-compose.yml`.
+- **Causa:** dentro del contenedor de Flask, `localhost` apunta al propio contenedor y no al servicio PostgreSQL.
+- **Solución:** configurar `DATABASE_URL` con el host `db` y requerir esta variable en la aplicación.
+- **Prevención:** usar el nombre del servicio de Compose para las conexiones entre contenedores.
+- **Evidencia:** [commit 64953a0](https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/commit/64953a0) y `docker-compose.yml`.
 
-## 3. La prueba podía empezar antes de que los servicios estuvieran listos
+## 3. Servicios todavía no saludables al comenzar las pruebas
 
-- **Síntoma:** la comprobación HTTP podía ejecutarse cuando PostgreSQL o Flask todavía estaban iniciando.
-- **Causa:** `docker compose up -d` inicia los contenedores en segundo plano y no espera por sí solo a que estén saludables.
-- **Solución:** agregar healthchecks, esperar con `docker compose up -d --wait` y reintentar las solicitudes de integración.
-- **Prevención:** mantener healthchecks en ambos servicios y usar la espera de salud antes de enviar solicitudes.
-- **Evidencia:** commit `612fb31` actualiza Compose y el workflow de GitHub Actions.
+- **Causa:** `docker compose up -d` no espera a que los servicios acepten conexiones.
+- **Solución:** configurar healthchecks, iniciar con `docker compose up --wait` y reintentar las solicitudes HTTP.
+- **Prevención:** ejecutar las pruebas de integración después de que Flask y PostgreSQL estén saludables.
+- **Evidencia:** [commit 612fb31](https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/commit/612fb31) y configuraciones de CI.
 
-## 4. El test de integración de Jenkins falló por indentación
+## 4. Error de indentación en Jenkins
 
-- **Síntoma:** Jenkins reportó `IndentationError: unexpected indent` en el código Python de la prueba.
-- **Causa:** el comando Python de varias líneas tenía una indentación incompatible con la forma en que el shell lo ejecutaba.
-- **Solución:** corregir el comando y ejecutar de nuevo el pipeline; el build posterior terminó correctamente.
-- **Prevención:** mover la prueba a un archivo Python versionado o mantener un comando de shell cuya indentación haya sido validada.
-- **Evidencia:** salida de consola y build corregido en *IntegracionContinua-Entrega2Corregido.pdf*, páginas 31–32; commit `34484b9`.
+- **Causa:** el comando Python de varias líneas tenía una indentación incompatible con la ejecución del shell.
+- **Solución:** corregir el bloque y repetir el pipeline.
+- **Prevención:** versionar la prueba en un archivo Python o validar la indentación del comando antes de ejecutarlo.
+- **Evidencia:** consola de Jenkins, Entrega 2, páginas 32–33; figuras 8 y 9 del informe.
 
-## 5. La imagen de PostgreSQL no se construía desde el proyecto
+## 5. Resultado de CircleCI no visible durante una incidencia
 
-- **Observación:** la retroalimentación de la entrega pidió que el proyecto construyera sus dos imágenes, no solo la de Flask.
-- **Causa:** Compose usaba directamente `postgres:16.6-alpine`, por lo que no había una imagen propia del servicio de base de datos ni se incorporaba el esquema inicial al construirla.
-- **Solución:** agregar `db/Dockerfile` basado en la imagen oficial y `db/init.sql`, y configurar Compose para construir ambos servicios.
-- **Prevención:** verificar en cada cambio que el Build de CI muestre las imágenes `proyecto-tareas-app` y `proyecto-tareas-db` construidas desde el repositorio.
-- **Evidencia:** commits `dc6910b` y `ebc2a25`, archivos `db/Dockerfile`, `db/init.sql` y `docker-compose.yml`; descripción de la mejora en Entrega 3.
+- **Causa:** durante una revisión, CircleCI tuvo una interrupción temporal al cargar los datos del pipeline.
+- **Solución:** consultar nuevamente la consola y verificar el pipeline #6 exitoso en `main`.
+- **Prevención:** guardar el enlace directo al run y consultar el estado del servicio si la consola no carga.
+- **Evidencia:** [pipeline #6](https://app.circleci.com/pipelines/circleci/9RtzwD5UvMBvw47etVAbhT/RFRzXAZrFULNaxwd4N6EzL/6/workflows/e03873c6-e159-48a1-9270-2ed648d062df/jobs/6) y [reporte de estado de CircleCI](https://stspg.io/24z0y8jyls4w).
+
+## 6. Advertencia de compatibilidad en GitHub Actions
+
+- **Causa:** `actions/checkout@v4` y `actions/setup-python@v5` emitieron una advertencia al ejecutarse con Node.js 24.
+- **Solución:** actualizar las acciones a versiones compatibles y revisar un nuevo run.
+- **Prevención:** mantener actualizadas las acciones y leer las anotaciones de cada ejecución.
+- **Evidencia:** resumen del run #11 y [aviso de GitHub sobre Node.js 20](https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/).

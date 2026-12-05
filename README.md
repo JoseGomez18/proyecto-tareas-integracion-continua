@@ -249,7 +249,7 @@ La configuración está en `.circleci/config.yml` y utiliza el ejecutor Linux `m
 
 Proyecto CircleCI: <https://app.circleci.com/pipelines/circleci/9RtzwD5UvMBvw47etVAbhT/RFRzXAZrFULNaxwd4N6EzL>.
 
-CircleCI quedó conectado mediante su GitHub App, con `main` como rama de configuración/código y el trigger **All pushes** habilitado. Ese trigger ejecuta el pipeline en cada push; los pull requests también deben verificarse y configurarse si se requiere que corran antes de integrar. El primer run todavía debe confirmarse en el historial de CircleCI.
+CircleCI quedó conectado mediante su GitHub App, con `main` como rama de configuración/código y el trigger **All pushes** habilitado. Al 4 de diciembre de 2026, CircleCI reportaba una incidencia de lectura de datos de pipelines y el historial de este proyecto seguía vacío. El resumen del plan sí mostraba 69 créditos y 3 minutos agregados de cómputo en el proyecto, pero no permite verificar qué run los generó ni si terminó correctamente. No volver a disparar hasta que el proveedor resuelva la incidencia y se revise el historial. Los pull requests también deben verificarse y configurarse si se requiere que corran antes de integrar.
 
 La configuración debe mantenerse alineada con `.github/workflows/ci.yml` y `Jenkinsfile`: las tres herramientas comprueban la aplicación y su comunicación con PostgreSQL.
 
