@@ -5,7 +5,7 @@ def test_index():
     client = create_app().test_client()
     response = client.get("/")
 
-    assert response.status_code == 201
+    assert response.status_code == 200
     assert response.json["nombre"] == "API de tareas"
 
 

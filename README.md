@@ -1,6 +1,6 @@
 # Proyecto Tareas — Integración continua
 
-Aplicación web para gestionar tareas mediante una API desarrollada con Python y Flask. La aplicación utiliza PostgreSQL como segundo servicio y se ejecuta con Docker Compose. En esta entrega se integra Jenkins como gestor del pipeline de integración continua.
+Aplicación web para gestionar tareas mediante una API desarrollada con Python y Flask. La aplicación utiliza PostgreSQL como segundo servicio y se ejecuta con Docker Compose. La integración continua se ejecuta mediante Jenkins, CircleCI y GitHub Actions.
 
 ## Repositorio
 
@@ -229,35 +229,36 @@ Las credenciales se almacenan desde **Manage Jenkins → Credentials**:
 
 Ninguna contraseña o token real se incluye en el repositorio.
 
-## GitHub Actions
+## Servicios de integración continua en la nube
 
-El workflow `.github/workflows/ci.yml` se conserva como verificación adicional y se ejecuta en cada `push` y `pull_request`. Realiza las siguientes acciones:
+CircleCI es el primer servicio de CI en la nube. GitHub Actions es el segundo y añade la publicación de imágenes en GitHub Container Registry (GHCR).
 
-1. Instala las dependencias de Python.
-2. Ejecuta las pruebas unitarias.
-3. Construye las imágenes Docker.
-4. Levanta la aplicación y PostgreSQL.
-5. Ejecuta la prueba POST/GET de comunicación.
-6. Muestra los logs si la integración falla.
-7. Detiene y limpia los servicios.
+### CircleCI
 
-GitHub Actions valida el proyecto en la nube. Para la entrega final, CircleCI ejecuta un flujo equivalente como segundo servicio de CI en la nube.
+La configuración `.circleci/config.yml` se ejecuta automáticamente con los pushes mediante la GitHub App conectada al repositorio. El ejecutor Linux `machine` ejecuta las pruebas unitarias, construye las dos imágenes, inicia la aplicación y PostgreSQL, espera los healthchecks y comprueba POST/GET. Al terminar elimina los contenedores y los datos temporales.
 
-## CircleCI
+Proyecto: <https://app.circleci.com/pipelines/circleci/9RtzwD5UvMBvw47etVAbhT/RFRzXAZrFULNaxwd4N6EzL>.
 
-La configuración está en `.circleci/config.yml` y utiliza el ejecutor Linux `machine` para disponer de Docker Engine y Docker Compose. CircleCI ejecuta las pruebas unitarias, construye las imágenes de Flask y PostgreSQL, inicia ambos servicios, espera a que estén saludables y prueba la operación POST/GET. Si la ejecución falla, muestra los logs de Compose; al final limpia los servicios y el volumen temporal.
+### GitHub Actions y publicación
 
-Proyecto CircleCI: <https://app.circleci.com/pipelines/circleci/9RtzwD5UvMBvw47etVAbhT/RFRzXAZrFULNaxwd4N6EzL>.
+El workflow `.github/workflows/ci.yml` se activa en pull requests hacia `main` y pushes a `main`. Así se valida el cambio antes de integrarlo y se comprueba el estado definitivo de la rama principal. Los pushes a otras ramas se comprueban en CircleCI; Actions los valida cuando existe un pull request hacia `main`.
 
-CircleCI quedó conectado mediante su GitHub App, con `main` como rama de configuración/código y el trigger **All pushes** habilitado. Al 4 de diciembre de 2026, CircleCI reportaba una incidencia de lectura de datos de pipelines y el historial de este proyecto seguía vacío. El resumen del plan sí mostraba 69 créditos y 3 minutos agregados de cómputo en el proyecto, pero no permite verificar qué run los generó ni si terminó correctamente. No volver a disparar hasta que el proveedor resuelva la incidencia y se revise el historial. Los pull requests también deben verificarse y configurarse si se requiere que corran antes de integrar.
+Actions instala las dependencias, ejecuta `python -m pytest`, construye las imágenes, inicia los servicios con `docker compose up -d --wait` y verifica POST/GET. Si las pruebas pasan en un push a `main`, publica esas mismas imágenes en GHCR con el token automático `GITHUB_TOKEN` y el permiso `packages: write`:
 
-La configuración debe mantenerse alineada con `.github/workflows/ci.yml` y `Jenkinsfile`: las tres herramientas comprueban la aplicación y su comunicación con PostgreSQL.
+- `ghcr.io/josegomez18/proyecto-tareas-integracion-continua-app:main`
+- `ghcr.io/josegomez18/proyecto-tareas-integracion-continua-db:main`
 
-La aplicación de CircleCI está instalada para este repositorio y el pipeline `build-and-test` apunta a `.circleci/config.yml`. No se necesitan secretos de despliegue para ejecutar estas pruebas.
+Cada imagen también recibe una etiqueta `sha-<SHA completo del commit>` para identificar exactamente su código de origen. Los pull requests ejecutan las pruebas y no publican imágenes.
+
+Historial de Actions: <https://github.com/JoseGomez18/proyecto-tareas-integracion-continua/actions>.
 
 ## Historial de cambios
 
-El archivo [`CHANGELOG.md`](CHANGELOG.md) resume las versiones por entrega y relaciona cada hito con su commit de referencia. Las etiquetas `v0.1.0`, `v0.2.0` y `v0.3.0` ya están publicadas en GitHub sobre los commits de referencia; el equipo debe confirmar que las versiones representen sus hitos acordados.
+[`CHANGELOG.md`](CHANGELOG.md) relaciona las entregas iniciales con `v0.1.0`, `v0.2.0` y `v0.3.0`. La versión `v0.4.0` incorpora la integración final de los servicios en la nube y la publicación en GHCR.
+
+## Sustentación
+
+Video de menos de cinco minutos, disponible como no listado: <https://youtu.be/4I4WGSR4Xwc>.
 
 ## Seguridad y buenas prácticas
 
