@@ -1,6 +1,6 @@
 # Guion de sustentación
 
-**Duración objetivo:** 4 min 45 s (máximo permitido: 5 min)
+**Duración objetivo:** 4 min 42 s (máximo permitido: 5 min)
 **Proyecto:** API de tareas con Flask, PostgreSQL y Docker
 **Participan en el video:** Catalina (fragmento ya grabado) y Jose (narración y demostración)
 
@@ -10,14 +10,16 @@
 |---|---|---|
 | 0:00–0:12 | Jose muestra la portada del repositorio y el nombre del proyecto. | **Jose:** “Presentamos el proyecto Tareas, una API desarrollada con Flask y PostgreSQL. En este video mostraremos su ejecución con Docker y cómo verificamos los cambios con Jenkins, GitHub Actions y CircleCI.” |
 | 0:12–2:17 | Insertar el video de Catalina (duración original: 2:05). Conservar su audio. Recortar solo pausas o esperas largas, sin quitar la explicación ni el resultado de Jenkins. | **Catalina:** conservar la explicación original. El fragmento muestra el repositorio, el Jenkinsfile, la vista del pipeline y la consola del build. |
-| 2:17–3:02 | Jose muestra el historial de GitHub Actions. Abrir el fallo controlado, mostrar su corrección y luego el build exitoso más reciente. Mantener visible el resultado de las pruebas. | **Jose:** “En el segmento anterior, Catalina mostró Jenkins. Para esta entrega, en este repositorio vemos las validaciones en la nube. GitHub Actions se ejecuta automáticamente con un push o un pull request. Aquí se ve una prueba que falló y su corrección; el resultado exitoso confirma que las pruebas y la construcción terminaron bien.” |
-| 3:02–3:37 | Jose abre CircleCI, selecciona el pipeline exitoso y muestra el job `build-and-test` y su estado. | **Jose:** “CircleCI realiza una validación equivalente desde otro servicio en la nube. En este pipeline se construyen y prueban los contenedores de la aplicación y PostgreSQL. Aquí se observa el resultado y el tiempo registrado por el servicio.” |
-| 3:37–4:15 | Mostrar el diagrama del flujo del informe y después la tabla comparativa. Señalar Jenkins local y los dos servicios en la nube. | **Jose:** “La integración continua consiste en ejecutar automáticamente comprobaciones sobre los cambios del código. Jenkins permite ejecutar el pipeline en un equipo propio; GitHub Actions y CircleCI lo hacen en sus plataformas en la nube. En nuestras mediciones, Jenkins tardó 35 segundos, GitHub Actions 38 y CircleCI 31. Son ejecuciones de entornos distintos, así que los tiempos sirven como referencia del proyecto.” |
-| 4:15–4:45 | Mostrar `CHANGELOG.md` con las versiones etiquetadas y cerrar con el repositorio. | **Jose:** “El historial de versiones resume los cambios de las tres entregas. La recomendación para este proyecto es usar GitHub Actions como servicio principal por su integración con GitHub y mantener CircleCI como segunda validación. Con esto cerramos la sustentación.” |
+| 2:17–2:47 | Jose muestra el resumen del run #5 fallido y la anotación del job. | **Jose:** “En Actions, el run #5 falló por una aserción modificada de forma intencional para comprobar que el pipeline detectara errores. No fue una falla espontánea.” |
+| 2:47–3:07 | Jose abre el run #6 y muestra el estado exitoso y el commit correctivo `f62a07c`. | **Jose:** “En el commit `f62a07c` se restauró la expectativa válida. El run siguiente pasó y completó las pruebas en 44 segundos.” |
+| 3:07–3:37 | Jose muestra el run #15 del commit `2aec60b`, con el job `build-and-test` aprobado. | **Jose:** “Esta es una ejecución reciente de GitHub Actions. El push inició el workflow y el job terminó correctamente en 45 segundos. Aquí se ve el resultado de la construcción y las pruebas.” |
+| 3:37–4:17 | Jose abre el pipeline #6 de CircleCI y recorre las etapas verdes: pruebas, imágenes, servicios y POST/GET. | **Jose:** “CircleCI ejecuta la misma validación general en otro servicio en la nube. Este pipeline exitoso tardó 31 segundos. En las mediciones disponibles, Jenkins local tardó 35 segundos y GitHub Actions 38. Como corrieron en entornos distintos, esos tiempos son referencias del proyecto, no una comparación controlada.” |
+| 4:17–4:27 | Mostrar el diagrama con sus tres carriles. | **Jose:** “El diagrama resume los disparadores: Jenkins consulta el repositorio cada dos minutos, Actions se ejecuta en push y pull request, y CircleCI en los pushes.” |
+| 4:27–4:42 | Mostrar `CHANGELOG.md` y cerrar en las versiones `0.1.0`, `0.2.0` y `0.3.0`. | **Jose:** “El historial relaciona las tres entregas con sus versiones. Recomendamos Actions como servicio principal por su integración con GitHub y CircleCI como segunda validación. Gracias.” |
 
 ## Preparación de la grabación muda
 
-1. Grabar las pantallas de Jose sin narración: historial de Actions, fallo y corrección, último build exitoso, pipeline exitoso de CircleCI, diagrama, comparación y `CHANGELOG.md`.
+1. Grabar las pantallas de Jose sin narración: run fallido y corrección, último build exitoso, pipeline de CircleCI, diagrama y `CHANGELOG.md`.
 2. Mover el cursor despacio, dejar cada resultado legible y evitar mostrar credenciales o archivos `.env`.
 3. Grabar la voz leyendo los textos de la tabla a ritmo natural. Dejar una pausa breve entre segmentos para facilitar los cortes.
 4. Montar primero el fragmento de Catalina y luego las pantallas mudas de Jose con su narración encima. Ajustar las pausas para que el total no supere cinco minutos.
