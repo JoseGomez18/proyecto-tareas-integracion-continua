@@ -17,11 +17,55 @@ El proyecto desarrolla una API de tareas con Flask y PostgreSQL. Docker Compose 
 
 La aplicación Flask y la base de datos PostgreSQL se construyen desde los archivos `app/Dockerfile` y `db/Dockerfile`. El archivo `docker-compose.yml` define los dos servicios, la red `tareas-net`, sus controles de salud y el volumen persistente. `db/init.sql` crea el esquema de tareas al inicializar una base de datos nueva (Docker, s. f.).
 
-En la Entrega 2, Compose utilizaba directamente la imagen oficial de PostgreSQL y Jenkins construía únicamente la imagen de Flask. La retroalimentación llevó a añadir `db/Dockerfile` y `db/init.sql`, de modo que el proyecto construye ambos contenedores desde su repositorio.
+En la Entrega 2, Compose utilizaba directamente la imagen oficial de PostgreSQL y Jenkins construía únicamente la imagen de Flask. La retroalimentación llevó a añadir `db/Dockerfile` y `db/init.sql`, de modo que el proyecto construye ambos contenedores desde su repositorio. El Dockerfile de PostgreSQL contiene:
 
-La prueba de integración crea una tarea mediante `POST /tareas` y la consulta mediante `GET /tareas`. La respuesta confirma la comunicación entre Flask y PostgreSQL por medio del nombre de servicio `db`.
+```dockerfile
+FROM postgres:16.6-alpine
+COPY init.sql /docker-entrypoint-initdb.d/001-init.sql
+```
 
-El `Jenkinsfile` contiene las etapas Checkout, Build y Test, y limpia los servicios al finalizar. También declara `Poll SCM` cada dos minutos. Las capturas de Catalina muestran una ejecución satisfactoria de su pipeline. En el repositorio actual, el build local #2 terminó en 35 s y completó la construcción de ambos contenedores y la prueba de integración. Esa ejecución se hizo sobre una copia local; para acreditar la integración automática de esta entrega todavía se debe mostrar un push a GitHub que active Jenkins.
+Compose identifica las imágenes con el número de ejecución de Jenkins o con la etiqueta `local` en ejecución local:
+
+```yaml
+services:
+  app:
+    image: proyecto-tareas-app:${BUILD_NUMBER:-local}
+  db:
+    image: proyecto-tareas-db:${BUILD_NUMBER:-local}
+```
+
+El archivo `db/init.sql` crea la tabla de tareas:
+
+```sql
+CREATE TABLE IF NOT EXISTS tareas (
+    id SERIAL PRIMARY KEY,
+    titulo VARCHAR(200) NOT NULL,
+    completada BOOLEAN NOT NULL DEFAULT FALSE,
+    creada_en TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+```
+
+Para construir y levantar los servicios y verificar una creación y consulta de tarea en el puerto predeterminado:
+
+```bash
+docker compose build
+docker compose up -d --wait
+curl -X POST http://localhost:5000/tareas \
+  -H "Content-Type: application/json" \
+  -d '{"titulo":"Prueba de comunicación"}'
+curl http://localhost:5000/tareas
+```
+
+El `Jenkinsfile` contiene las etapas Checkout, Build y Test, y limpia los servicios al finalizar. También declara `Poll SCM` cada dos minutos. La evidencia de Jenkins muestra la construcción de las imágenes app y db y la prueba POST/GET. El build local #2 terminó en 35 s; fue una ejecución local y no demuestra que un push a GitHub active Jenkins automáticamente.
+
+La salida esperada de la etapa de integración es:
+
+```text
+proyecto-tareas-app:<BUILD_NUMBER> Built
+proyecto-tareas-db:<BUILD_NUMBER> Built
+Integración app -> PostgreSQL: OK
+Finished: SUCCESS
+```
 
 ## 3. Servicios de integración continua
 
@@ -53,7 +97,7 @@ El pipeline #6 de `main`, commit `00aa2fe`, terminó correctamente. El job `buil
 
 ### 3.4 Evidencias
 
-El documento incluye capturas de las ejecuciones exitosas de GitHub Actions y CircleCI, el fallo controlado y su corrección, y las capturas de Jenkins y de las pruebas de la API aportadas por Catalina. Cada figura identifica la entrega o consola de origen.
+El documento incluye capturas de las ejecuciones exitosas de GitHub Actions y CircleCI, el fallo controlado y su corrección, y las capturas del pipeline de Jenkins y de las pruebas de la API.
 
 ## 4. Comparación de herramientas
 
@@ -99,7 +143,7 @@ Las tres etiquetas están publicadas en GitHub y apuntan a los commits indicados
 
 ### 7.4. Error de indentación en Jenkins
 
-**Causa:** el comando Python de varias líneas tenía una indentación incompatible con la ejecución del shell. **Solución:** corregir el bloque y repetir el pipeline. **Prevención:** versionar la prueba en un archivo Python o validar el comando antes de ejecutarlo. **Evidencia:** consola de Jenkins, Entrega 2, pp. 32–33; figuras 2 y 3.
+**Causa:** el comando Python de varias líneas tenía una indentación incompatible con la ejecución del shell. **Solución:** corregir el bloque y repetir el pipeline. **Prevención:** versionar la prueba en un archivo Python o validar el comando antes de ejecutarlo. **Evidencia:** consola de Jenkins, Entrega 2, pp. 32–33; figuras 8 y 9.
 
 ### 7.5. Resultado de CircleCI no visible durante una incidencia
 

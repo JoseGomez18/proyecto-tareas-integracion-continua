@@ -28,7 +28,7 @@ Los siguientes casos describen incidencias o advertencias encontradas durante la
 - **Causa:** el comando Python de varias líneas tenía una indentación incompatible con la ejecución del shell.
 - **Solución:** corregir el bloque y repetir el pipeline.
 - **Prevención:** versionar la prueba en un archivo Python o validar la indentación del comando antes de ejecutarlo.
-- **Evidencia:** consola de Jenkins, Entrega 2, páginas 32–33; figuras 2 y 3 del informe.
+- **Evidencia:** consola de Jenkins, Entrega 2, páginas 32–33; figuras 8 y 9 del informe.
 
 ## 5. Resultado de CircleCI no visible durante una incidencia
 
