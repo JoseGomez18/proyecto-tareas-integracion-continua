@@ -69,19 +69,13 @@ Finished: SUCCESS
 
 ## 3. Servicios de integración continua
 
+Los servicios de integración continua ejecutan automáticamente la construcción y las pruebas del proyecto cuando hay cambios en el repositorio. En esta entrega, GitHub Actions y CircleCI son los dos servicios en la nube; Jenkins ejecuta el pipeline en un equipo propio. Los tres comprueban la misma aplicación con ejecuciones independientes.
+
 ### 3.1 Flujo del proceso
 
-```text
-Cambio en GitHub (push o pull request)
-                 ↓
- Jenkins (Poll SCM) | GitHub Actions (push/PR) | CircleCI (push)
-                 ↓
- Checkout → construir app y PostgreSQL → esperar estado saludable
-                 ↓
- Pruebas unitarias y POST/GET → resultado y registros
-```
+El diagrama presenta tres validaciones separadas: Jenkins consulta el repositorio mediante Poll SCM cada dos minutos; GitHub Actions se activa con push y pull request; CircleCI se activa con cada push. Las ejecuciones documentadas se verificaron por separado y no corresponden a un único push que haya iniciado las tres.
 
-Los servicios ejecutan las mismas etapas principales: obtener el código, construir las imágenes, iniciar los contenedores, esperar a que estén saludables y comprobar las pruebas. Las ejecuciones verificadas de Jenkins, GitHub Actions y CircleCI se realizaron por separado; no se presentan como resultado de un único push.
+![Flujo de integración continua](evidencias/flujo_integracion_continua.png)
 
 ### 3.2 GitHub Actions
 
@@ -158,8 +152,8 @@ Las tres etiquetas están publicadas en GitHub y apuntan a los commits indicados
 | Integrante | Responsabilidad documentada | Evidencia en commits | Opinión sobre las herramientas |
 |---|---|---|---|
 | Catalina Severino Giraldo | Desarrollo de la API Flask/PostgreSQL, Compose y Jenkins en las entregas iniciales; construcción propia de PostgreSQL en Entrega 3. | `91ba9ab`, `34484b9`, `dc6910b`, `ebc2a25` |  |
-| Jose Gomez Escobar | Configuración de CircleCI y consolidación de la evidencia y el informe de Entrega final. | `453f47f`, `e067c8c` y commits de documentación de diciembre de 2026. | En mi experiencia, GitHub Actions es la opción más práctica como CI principal porque se integra directamente con el repositorio y ejecuta el flujo en push y pull request. CircleCI fue 7 s más rápido en esta medición y funciona bien como segundo servicio. Jenkins permite validar localmente, aunque para demostrar el disparo automático debe conectarse al repositorio. |
-| Raúl Santiago Piza Téllez |  |  |  |
+| Jose Gomez Escobar | Configuración de CircleCI junto con Raúl y consolidación de la evidencia y el informe final. | `453f47f`, `e067c8c` y commits de documentación de diciembre de 2026. | En mi experiencia, GitHub Actions es la opción más práctica como CI principal porque se integra directamente con el repositorio y ejecuta el flujo en push y pull request. CircleCI fue 7 s más rápido en esta medición y funciona bien como segundo servicio. Jenkins permite validar localmente, aunque para demostrar el disparo automático debe conectarse al repositorio. |
+| Raúl Santiago Piza Téllez | Configuración de CircleCI junto con Jose y apoyo a la integración de los servicios en la nube. | Trabajo conjunto; commits técnicos `453f47f` y `e067c8c` registrados a nombre de Jose. |  |
 
 ## 9. Conclusiones
 

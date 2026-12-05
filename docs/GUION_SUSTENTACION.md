@@ -1,29 +1,28 @@
 # Guion de sustentación
 
-**Duración máxima:** 5 minutos
+**Duración objetivo:** 4 min 45 s (máximo permitido: 5 min)
 **Proyecto:** API de tareas con Flask, PostgreSQL y Docker
+**Participan en el video:** Catalina (fragmento ya grabado) y Jose (narración y demostración)
 
-## Antes de grabar
+## Secuencia de grabación y edición
 
-Conectar el job de Jenkins al repositorio remoto y verificar que un push active Jenkins, GitHub Actions y CircleCI. Elegir un cambio pequeño ya validado. Tener abiertas las ejecuciones del mismo commit en las tres plataformas y `CHANGELOG.md`. No grabar hasta que Jenkins muestre el build iniciado por el push.
-
-## Secuencia y texto
-
-| Tiempo | Presenta | Qué mostrar y decir |
+| Tiempo | Video y acción | Audio / texto |
 |---|---|---|
-| 0:00–0:20 | Jose | **Mostrar el repositorio.** “Presentamos el proyecto Tareas, una API construida con Flask y PostgreSQL. En esta sustentación mostraremos cómo Docker y los tres servicios de integración continua construyen y verifican la aplicación.” |
-| 0:20–0:55 | Catalina | **Mostrar Compose y los Dockerfiles.** “La aplicación y la base de datos funcionan en contenedores separados. Compose configura la comunicación entre servicios, espera los controles de salud y conserva los datos de PostgreSQL en un volumen.” |
-| 0:55–1:40 | Catalina | **Mostrar el cambio enviado y Jenkins.** “Este cambio se envió al repositorio. Jenkins lo detectó, construyó las imágenes de Flask y PostgreSQL y ejecutó la prueba de integración. La prueba crea una tarea con POST y confirma que puede recuperarse con GET.” |
-| 1:40–2:25 | Jose | **Mostrar el check de GitHub Actions para el mismo commit.** “GitHub Actions se ejecuta en push y pull request. Primero ejecuta las pruebas unitarias; luego construye las imágenes, espera a que los servicios estén saludables y prueba la comunicación entre Flask y PostgreSQL. También comprobamos el manejo de un fallo de prueba y su corrección.” |
-| 2:25–3:05 | Raúl | **Mostrar el pipeline de CircleCI para el mismo commit.** “CircleCI ejecuta las mismas pruebas y la construcción de las dos imágenes. El pipeline también verifica la comunicación entre la aplicación y PostgreSQL. Aquí se ve el resultado y la duración del job.” |
-| 3:05–3:45 | Jose | **Mostrar la tabla comparativa.** “En las ejecuciones medidas, GitHub Actions tardó 38 segundos, CircleCI 31 y Jenkins local 35. Recomendamos GitHub Actions como servicio principal por su integración directa con GitHub y CircleCI como segundo servicio en la nube. Jenkins permite validar el pipeline localmente.” |
-| 3:45–4:30 | Catalina, Jose y Raúl | **Cada integrante muestra un commit propio y da su opinión personal en una frase.** Catalina: `[añadir opinión personal]`. Jose: “En mi experiencia, GitHub Actions es la opción más práctica como CI principal por su integración directa con el repositorio. CircleCI fue 7 segundos más rápido en esta medición y complementa bien el flujo; Jenkins es útil para validar localmente.” Raúl: `[añadir opinión personal]`. |
-| 4:30–4:55 | Catalina | **Mostrar `CHANGELOG.md` y cerrar.** “El changelog relaciona las versiones 0.1.0, 0.2.0 y 0.3.0 con los commits de las tres entregas. Con las pruebas automatizadas, el equipo puede detectar errores y validar los cambios antes de integrarlos.” |
+| 0:00–0:12 | Jose muestra la portada del repositorio y el nombre del proyecto. | **Jose:** “Presentamos el proyecto Tareas, una API desarrollada con Flask y PostgreSQL. En este video mostraremos su ejecución con Docker y cómo verificamos los cambios con Jenkins, GitHub Actions y CircleCI.” |
+| 0:12–2:17 | Insertar el video de Catalina (duración original: 2:05). Conservar su audio. Recortar solo pausas o esperas largas, sin quitar la explicación ni el resultado de Jenkins. | **Catalina:** conservar la explicación original. El fragmento muestra el repositorio, el Jenkinsfile, la vista del pipeline y la consola del build. |
+| 2:17–3:02 | Jose muestra el historial de GitHub Actions. Abrir el fallo controlado, mostrar su corrección y luego el build exitoso más reciente. Mantener visible el resultado de las pruebas. | **Jose:** “En el segmento anterior, Catalina mostró Jenkins. Para esta entrega, en este repositorio vemos las validaciones en la nube. GitHub Actions se ejecuta automáticamente con un push o un pull request. Aquí se ve una prueba que falló y su corrección; el resultado exitoso confirma que las pruebas y la construcción terminaron bien.” |
+| 3:02–3:37 | Jose abre CircleCI, selecciona el pipeline exitoso y muestra el job `build-and-test` y su estado. | **Jose:** “CircleCI realiza una validación equivalente desde otro servicio en la nube. En este pipeline se construyen y prueban los contenedores de la aplicación y PostgreSQL. Aquí se observa el resultado y el tiempo registrado por el servicio.” |
+| 3:37–4:15 | Mostrar el diagrama del flujo del informe y después la tabla comparativa. Señalar Jenkins local y los dos servicios en la nube. | **Jose:** “La integración continua consiste en ejecutar automáticamente comprobaciones sobre los cambios del código. Jenkins permite ejecutar el pipeline en un equipo propio; GitHub Actions y CircleCI lo hacen en sus plataformas en la nube. En nuestras mediciones, Jenkins tardó 35 segundos, GitHub Actions 38 y CircleCI 31. Son ejecuciones de entornos distintos, así que los tiempos sirven como referencia del proyecto.” |
+| 4:15–4:45 | Mostrar `CHANGELOG.md` con las versiones etiquetadas y cerrar con el repositorio. | **Jose:** “El historial de versiones resume los cambios de las tres entregas. La recomendación para este proyecto es usar GitHub Actions como servicio principal por su integración con GitHub y mantener CircleCI como segunda validación. Con esto cerramos la sustentación.” |
 
-## Grabación
+## Preparación de la grabación muda
 
-- Mostrar el mismo commit en GitHub, Jenkins, GitHub Actions y CircleCI; mantener visibles las pruebas y su resultado.
-- Asegurar que cada integrante aparezca y se escuche con claridad.
-- Mantener la grabación por debajo de cinco minutos.
-- No mostrar contraseñas, tokens ni archivos `.env`.
-- Subir el video como YouTube no listado u OneDrive con acceso para el docente e insertar el enlace en la portada del informe.
+1. Grabar las pantallas de Jose sin narración: historial de Actions, fallo y corrección, último build exitoso, pipeline exitoso de CircleCI, diagrama, comparación y `CHANGELOG.md`.
+2. Mover el cursor despacio, dejar cada resultado legible y evitar mostrar credenciales o archivos `.env`.
+3. Grabar la voz leyendo los textos de la tabla a ritmo natural. Dejar una pausa breve entre segmentos para facilitar los cortes.
+4. Montar primero el fragmento de Catalina y luego las pantallas mudas de Jose con su narración encima. Ajustar las pausas para que el total no supere cinco minutos.
+5. Revisar el video completo, el volumen de ambas voces y la legibilidad de los estados antes de compartir el enlace.
+
+## Nota de evaluación
+
+La rúbrica pide que aparezca cada integrante explicando su parte. Este montaje incluye a Catalina y Jose; Raúl no participa en el video, por lo que ese requisito quedará parcialmente cubierto aunque su responsabilidad figure en el informe.
