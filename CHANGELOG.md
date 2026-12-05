@@ -1,6 +1,20 @@
 # Historial de cambios
 
-Los cambios se agrupan por versiones semánticas previas a la versión 1.0.0. Cada entrada indica el commit real que marca el cierre técnico de esa etapa. Las etiquetas Git correspondientes deben apuntar a esos mismos commits.
+Los cambios se agrupan por versiones semánticas previas a la versión 1.0.0. Las etiquetas Git identifican el cierre de cada etapa y permiten consultar su configuración.
+
+## [0.4.0] - 2026-12-05
+
+### Añadido
+
+- CircleCI como primer servicio de integración continua en la nube, con pruebas unitarias, construcción de las dos imágenes y prueba POST/GET con PostgreSQL.
+- GitHub Actions como segundo servicio, con validación de pull requests hacia `main` y de pushes a `main`.
+- Publicación automática en GitHub Container Registry (GHCR) de las dos imágenes que superan las pruebas en `main`, etiquetadas con el SHA del commit y `main`.
+
+### Corregido
+
+- Restablecida a HTTP 200 la expectativa de `GET /`, después del fallo controlado que esperaba 201.
+- Actualizadas `actions/checkout` y `actions/setup-python` a v6 para utilizar versiones compatibles con Node.js 24.
+- Documentado el enlace de la sustentación y el funcionamiento de los dos servicios en la nube.
 
 ## [0.3.0] - 2026-12-02
 
