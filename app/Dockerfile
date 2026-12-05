@@ -1,4 +1,5 @@
 FROM python:3.12.7-slim
+LABEL org.opencontainers.image.source="https://github.com/JoseGomez18/proyecto-tareas-integracion-continua"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
