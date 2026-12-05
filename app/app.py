@@ -11,7 +11,7 @@ def create_app():
     def index():
         return jsonify({
             "nombre": "API de tareas",
-            "estado": "disponible",
+            "estado": "en desarrollo",
             "version": "0.1.0",
         })
 
