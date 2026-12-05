@@ -13,8 +13,6 @@
 
 El proyecto desarrolla una API de tareas con Flask y PostgreSQL. Docker Compose ejecuta la aplicación y la base de datos en contenedores separados. Jenkins, GitHub Actions y CircleCI automatizan la construcción y las pruebas del sistema.
 
-El repositorio contiene el código, los archivos de configuración de CI, el historial de versiones y las evidencias de las tres entregas. Los pies de figura indican la procedencia de cada captura.
-
 ## 2. Plataforma integrada: contenedores y Jenkins
 
 La aplicación Flask y la base de datos PostgreSQL se construyen desde los archivos `app/Dockerfile` y `db/Dockerfile`. El archivo `docker-compose.yml` define los dos servicios, la red `tareas-net`, sus controles de salud y el volumen persistente. `db/init.sql` crea el esquema de tareas al inicializar una base de datos nueva (Docker, s. f.).
